@@ -4,8 +4,8 @@ Status values: `Pending`, `In Progress`, `Implemented`, `Tested`, `Verified`
 
 | ID | Category | Requirement | Implementation | Test | Status |
 |----|----------|-------------|----------------|------|--------|
-| R-01 | Setup | Monolithic Spring Boot 3 + Java 17 backend structure (`config`, `controller`, `service`, `repository`, `entity`, `dto`, `security`, `exception`) | `backend/pom.xml`, `backend/src/main/java/com/eventora/*` | `.\mvnw.cmd test-compile` | Implemented |
-| R-02 | Setup | PostgreSQL Docker Compose setup with environment variables & `.env.example` | `docker-compose.yml`, `.env.example`, `.gitignore` | `docker compose config --quiet` (live DB test pending Docker Desktop start) | In Progress |
+| R-01 | Setup | Monolithic Spring Boot 3 + Java 17 backend structure (`config`, `controller`, `service`, `repository`, `entity`, `dto`, `security`, `exception`) | `backend/pom.xml`, `backend/src/main/java/com/eventora/*` | `EventoraBackendApplicationTests` | Verified |
+| R-02 | Setup | PostgreSQL Docker Compose setup with environment variables & `.env.example` | `docker-compose.yml`, `.env.example`, `.gitignore` | `docker compose up -d` + `.\mvnw.cmd test` (`PostgreSQL 16.16`) | Verified |
 | R-03 | Setup | Fresh Git repository initialized with AI Co-authored-by commits | `.git` | `git log -1` | Verified |
 | R-04 | Auth | User entity (`id`, `name`, `email`, `password`, `role`, `createdAt`), unique email, BCrypt password, USER default role | Pending | Pending | Pending |
 | R-05 | Auth | `POST /api/auth/register` & `POST /api/auth/login` with JWT authentication and admin seed initialization | Pending | Pending | Pending |
