@@ -11,6 +11,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.stream.Collectors;
 
@@ -20,9 +21,24 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException ex) {
+		return buildError(HttpStatus.NOT_FOUND, ex.getMessage());
+	}
+
+	@ExceptionHandler(BadRequestException.class)
+	public ResponseEntity<ErrorResponse> handleBadRequest(BadRequestException ex) {
+		return buildError(HttpStatus.BAD_REQUEST, ex.getMessage());
+	}
+
 	@ExceptionHandler(DuplicateResourceException.class)
 	public ResponseEntity<ErrorResponse> handleDuplicateResource(DuplicateResourceException ex) {
 		return buildError(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
+	@ExceptionHandler(ForbiddenOperationException.class)
+	public ResponseEntity<ErrorResponse> handleForbiddenOperation(ForbiddenOperationException ex) {
+		return buildError(HttpStatus.FORBIDDEN, ex.getMessage());
 	}
 
 	@ExceptionHandler({BadCredentialsException.class, AuthenticationException.class})
@@ -47,7 +63,12 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(HttpMessageNotReadableException.class)
 	public ResponseEntity<ErrorResponse> handleUnreadablePayload(HttpMessageNotReadableException ex) {
-		return buildError(HttpStatus.BAD_REQUEST, "Invalid request payload");
+		return buildError(HttpStatus.BAD_REQUEST, "Invalid request payload or number format");
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+		return buildError(HttpStatus.BAD_REQUEST, "Invalid value for parameter: " + ex.getName());
 	}
 
 	@ExceptionHandler(Exception.class)

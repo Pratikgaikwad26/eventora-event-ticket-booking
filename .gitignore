@@ -22,3 +22,7 @@ frontend/.vite/
 .DS_Store
 Thumbs.db
 *.log
+
+# Temporary files
+frontend-temp/
+backend/event-debug.txt
