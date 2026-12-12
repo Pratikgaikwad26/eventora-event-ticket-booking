@@ -4,6 +4,9 @@ import com.eventora.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -20,6 +23,16 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(DuplicateResourceException.class)
 	public ResponseEntity<ErrorResponse> handleDuplicateResource(DuplicateResourceException ex) {
 		return buildError(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
+	@ExceptionHandler({BadCredentialsException.class, AuthenticationException.class})
+	public ResponseEntity<ErrorResponse> handleAuthenticationFailure(AuthenticationException ex) {
+		return buildError(HttpStatus.UNAUTHORIZED, "Invalid email or password");
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
+		return buildError(HttpStatus.FORBIDDEN, "You do not have permission to perform this action");
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
