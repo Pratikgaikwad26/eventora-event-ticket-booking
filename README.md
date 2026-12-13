@@ -210,7 +210,7 @@ Additional manual validation was performed for:
 
 ## Screenshots
 
-Add screenshots of the completed application to a `screenshots/` folder and reference them here.
+ScreenShots Uploaded - (https://drive.google.com/file/d/1uA26UsF0wBwfDCoSk9jFhbqCwmktAN7R/view?usp=drive_link)
 
 Suggested screenshots:
 
